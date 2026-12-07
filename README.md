@@ -16,7 +16,7 @@ Olivetti Faces (AT&T Laboratories Cambridge) โหลดผ่าน `sklearn.d
 | จำนวนฟีเจอร์ | 4096 (1 พิกเซล = 1 ฟีเจอร์) |
 | ช่วงค่าพิกเซล | 0.0 - 1.0 |
 
-## worlflow
+## Worlflow
 
 1. โหลดชุดข้อมูลและแสดงรูปตัวอย่าง 50 รูปแรก
 2. แบ่งข้อมูล train 80% / test 20% แบบ stratified
