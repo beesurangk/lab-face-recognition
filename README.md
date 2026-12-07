@@ -4,7 +4,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/beesurangk/lab-face-recognition/blob/main/Lab10_2_Simple_MachineLearning_Face_Recognition.ipynb)
 
-## ชุดข้อมูล
+## Dataset
 
 Olivetti Faces (AT&T Laboratories Cambridge) โหลดผ่าน `sklearn.datasets.fetch_olivetti_faces`
 
@@ -16,7 +16,7 @@ Olivetti Faces (AT&T Laboratories Cambridge) โหลดผ่าน `sklearn.d
 | จำนวนฟีเจอร์ | 4096 (1 พิกเซล = 1 ฟีเจอร์) |
 | ช่วงค่าพิกเซล | 0.0 - 1.0 |
 
-## ขั้นตอนการทำงาน
+## worlflow
 
 1. โหลดชุดข้อมูลและแสดงรูปตัวอย่าง 50 รูปแรก
 2. แบ่งข้อมูล train 80% / test 20% แบบ stratified
@@ -24,7 +24,7 @@ Olivetti Faces (AT&T Laboratories Cambridge) โหลดผ่าน `sklearn.d
 4. เลือกโมเดลที่ได้ accuracy สูงสุด
 5. นำรูปภาพภายนอกมาแปลงเป็นเวกเตอร์ 4096 มิติ แล้วทำนาย
 
-## ผลการเปรียบเทียบโมเดล
+## Model Comparison
 
 | โมเดล | Accuracy |
 | --- | --- |
@@ -38,7 +38,7 @@ SVM ให้ผลดีที่สุด จึงถูกเลือกเ
 
 ตัวเลขอาจเปลี่ยนเล็กน้อยในแต่ละครั้งที่รัน เพราะ `train_test_split` ไม่ได้กำหนด `random_state`
 
-## การเตรียมรูปภาพสำหรับทำนาย
+## Image Preparation for Prediction
 
 รูปที่นำมาทำนายต้องแปลงให้ตรงกับข้อมูลที่ใช้สอน มิฉะนั้นผลทำนายจะไม่มีความหมาย
 
@@ -47,7 +47,7 @@ SVM ให้ผลดีที่สุด จึงถูกเลือกเ
 - สเกลค่าพิกเซลเป็นช่วง 0.0 - 1.0 (หารด้วย 255)
 - คลี่เป็นเวกเตอร์ 4096 ด้วย `flatten().reshape(1, -1)`
 
-## วิธีรัน
+## How to Run
 
 เปิดบน Google Colab ผ่านปุ่มด้านบน หรือรันบนเครื่องตัวเอง
 
@@ -58,6 +58,6 @@ jupyter notebook Lab10_2_Simple_MachineLearning_Face_Recognition.ipynb
 
 เซลล์สุดท้ายต้องมีไฟล์ `faceimage.png` ขนาด 64x64 อยู่ในโฟลเดอร์เดียวกัน (ไม่ได้รวมไว้ใน repo นี้)
 
-## ข้อจำกัด
+## Limitations
 
 โมเดลรู้จักเฉพาะ 40 คนในชุดข้อมูลเท่านั้น หากป้อนรูปของคนนอกชุดข้อมูล โมเดลจะยังตอบเป็นเลข 0-39 อยู่ดี เพราะไม่มีตัวเลือกว่าไม่รู้จัก
